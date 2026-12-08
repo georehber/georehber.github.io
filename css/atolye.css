@@ -1,0 +1,1999 @@
+/* GeoRehber ortak stilleri: renkler, üst çubuk, kartlar ve alt bilgi. Alt sayfaların düzenleri css/sayfa.css içinde. */
+
+:root {
+    --lacivert: #1D3F8F;
+    --mavi: #004AAD;
+    --gr-1: #4895DF;
+    --gr-2: #279087;
+    --gr-3: #068B2F;
+    --acik-mavi: #C5DDFF;
+    --siyah: #111111;
+
+    --zemin: #f2f3f0;
+    --yuzey: #ffffff;
+    --yuzey-2: #f7f8fa;
+    --metin: #111111;
+    --baslik: #1D3F8F;
+    --soluk: #5b6475;
+    --cizgi: #e2e6ec;
+    --vurgu: #004AAD;
+    --vurgu-metin: #ffffff;
+    --golge: 0 10px 30px rgba(17, 30, 60, 0.12);
+    --cerceve: 10px;
+
+    --font-baslik: "Geist", "Inter", system-ui, sans-serif;
+    --font-metin: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ust-yukseklik: 72px;
+}
+
+body.dark {
+    --zemin: #0c0c0c;
+    --yuzey: #15181d;
+    --yuzey-2: #1b1f26;
+    --metin: #e7ebf2;
+    --baslik: #C5DDFF;
+    --soluk: #98a2b3;
+    --cizgi: rgba(255, 255, 255, 0.1);
+    --vurgu: #4895DF;
+    --vurgu-metin: #0c0c0c;
+    --golge: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--ust-yukseklik) + 8px);
+}
+
+body {
+    margin: 0;
+    background: var(--zemin);
+    color: var(--metin);
+    font-family: var(--font-metin);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-baslik);
+    color: var(--baslik);
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.gizli {
+    display: none !important;
+}
+
+.ekran-okuyucu {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.kap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gr-1);
+    outline-offset: 2px;
+}
+
+/* Koordinat ızgarası deseni: harita yokken ve görselsiz kartlarda kullanılır */
+.izgara {
+    background-color: var(--yuzey-2);
+    background-image:
+        linear-gradient(var(--cizgi) 1px, transparent 1px),
+        linear-gradient(90deg, var(--cizgi) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+}
+
+/* ---------- Üst çubuk ---------- */
+
+.ust {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--yuzey) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cizgi);
+}
+
+/* Üst çubuk tüm sayfalarda tam genişliktedir; logo sola, düğmeler sağa yaslanır. */
+.ust .kap {
+    max-width: none;
+    padding: 0 16px;
+    height: var(--ust-yukseklik);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marka {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font: 800 1.5rem/1 var(--font-metin);
+    color: var(--baslik);
+    margin-right: auto;
+    transition: opacity 0.3s ease;
+}
+
+.marka:hover {
+    opacity: 0.8;
+}
+
+.marka img {
+    flex: none;
+    width: auto;
+    height: 2.75rem;
+}
+
+.ust-nav {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    margin-right: 0.75rem;
+}
+
+/* Menü bağlantıları: üzerine gelince ya da bölüm ekrandayken altta marka renklerinde bir çizgi belirir. */
+.ust-nav a {
+    position: relative;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: var(--font-baslik);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--metin);
+}
+
+.ust-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gr-1), var(--gr-2));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.ust-nav a:hover,
+.ust-nav a:focus-visible,
+.ust-nav a.aktif {
+    color: var(--vurgu);
+}
+
+.ust-nav a:hover {
+    background: color-mix(in srgb, var(--vurgu) 8%, transparent);
+}
+
+.ust-nav a:hover::after,
+.ust-nav a:focus-visible::after,
+.ust-nav a.aktif::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.menu-dugmesi {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--metin);
+    cursor: pointer;
+}
+
+.menu-dugmesi:hover {
+    background: var(--yuzey-2);
+}
+
+.menu-dugmesi path {
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    transform-origin: center;
+}
+
+.menu-dugmesi[aria-expanded="true"] .cizgi-1 {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-dugmesi[aria-expanded="true"] .cizgi-2 {
+    opacity: 0;
+}
+
+.menu-dugmesi[aria-expanded="true"] .cizgi-3 {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobil-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 16px 12px;
+    background: var(--yuzey);
+    border-bottom: 1px solid var(--cizgi);
+    box-shadow: var(--golge);
+    animation: menu-ac 0.2s ease-out;
+}
+
+.mobil-menu[hidden] {
+    display: none;
+}
+
+.mobil-menu a {
+    position: relative;
+    padding: 14px 0;
+    font-family: var(--font-baslik);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--cizgi);
+    transition: padding-left 0.25s ease, color 0.2s ease;
+}
+
+.mobil-menu a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 4px;
+    height: 0;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--gr-1), var(--gr-2));
+    translate: 0 -50%;
+    transition: height 0.25s ease;
+}
+
+.mobil-menu a:hover,
+.mobil-menu a.aktif {
+    padding-left: 14px;
+}
+
+.mobil-menu a:hover::before,
+.mobil-menu a.aktif::before {
+    height: 22px;
+}
+
+.mobil-menu a.aktif {
+    color: var(--vurgu);
+}
+
+.mobil-menu a:last-child {
+    border-bottom: 0;
+}
+
+.mobil-menu a:hover {
+    color: var(--vurgu);
+}
+
+@keyframes menu-ac {
+    from { opacity: 0; translate: 0 -6px; }
+}
+
+.tema-dugme {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--cizgi);
+    border-radius: 8px;
+    background: var(--yuzey);
+    color: var(--metin);
+    cursor: pointer;
+}
+
+.tema-dugme .ay {
+    display: none;
+}
+
+body.dark .tema-dugme .gunes {
+    display: none;
+}
+
+body.dark .tema-dugme .ay {
+    display: block;
+}
+
+/* ---------- Harita (giriş) ---------- */
+
+/* Harita her ekranda neredeyse bir sayfa boyundadır; altındaki bölümler kaydırınca gelir. */
+.harita-alani {
+    position: relative;
+    height: calc(100svh - var(--ust-yukseklik) - 40px);
+    min-height: 440px;
+    max-height: 820px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+#harita {
+    position: absolute;
+    inset: 0;
+}
+
+.harita-bilgi {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.harita-bilgi > * {
+    pointer-events: auto;
+}
+
+.dugme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cizgi);
+    background: var(--yuzey);
+    color: var(--metin);
+    font: 600 14px/1.2 var(--font-metin);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--golge);
+}
+
+.dugme:hover {
+    border-color: var(--gr-1);
+}
+
+.dugme.ana {
+    background: var(--vurgu);
+    border-color: var(--vurgu);
+    color: var(--vurgu-metin);
+}
+
+.dugme.kucuk {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+/* Harita yüklenirken açılış görünümünün hafif bir resmi gösterilir; harita hazır olunca yavaşça kaybolur. */
+.harita-yukleniyor {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* Resim ölçeklenmeden ortalanır; haritayla aynı merkez ve yakınlıkta çekildiği için birebir örtüşür. */
+    background: var(--zemin) url("../assets/harita/onizleme-acik.webp") center / 2560px 820px no-repeat;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+body.dark .harita-yukleniyor {
+    background-image: url("../assets/harita/onizleme-koyu.webp");
+}
+
+/* Telefonda haritanın dar açılış görünümüne göre çekilmiş resim kullanılır. */
+@media (max-width: 599px) {
+    .harita-yukleniyor {
+        background-image: url("../assets/harita/onizleme-dar-acik.webp");
+        background-size: 599px 820px;
+    }
+
+    body.dark .harita-yukleniyor {
+        background-image: url("../assets/harita/onizleme-dar-koyu.webp");
+    }
+}
+
+.harita-yukleniyor.bitti {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.yukleme-metin {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--yuzey) 90%, transparent);
+    border: 1px solid var(--cizgi);
+    font: 500 12px/1.4 var(--font-metin);
+    color: var(--soluk);
+}
+
+.yukleme-metin::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gr-2);
+    animation: nabiz 1.2s ease-in-out infinite;
+}
+
+@keyframes nabiz {
+    50% { opacity: 0.25; transform: scale(0.7); }
+}
+
+.durum-cubugu:empty {
+    display: none;
+}
+
+/* Durum çubuğu: CBS yazılımlarındaki koordinat göstergesi */
+.durum-cubugu {
+    position: absolute;
+    left: 8px;
+    bottom: 44px;
+    z-index: 2;
+    display: flex;
+    gap: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--yuzey) 85%, transparent);
+    border: 1px solid var(--cizgi);
+    color: var(--soluk);
+    font: 500 11px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.harita-mesaj {
+    position: absolute;
+    inset: auto 12px 48px 12px;
+    z-index: 2;
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--soluk);
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: 8px;
+}
+
+/* ---------- Katman paneli ---------- */
+
+.katman-paneli {
+    position: relative;
+    z-index: 3;
+    margin-top: -16px;
+    background: var(--yuzey);
+    border-radius: 16px 16px 0 0;
+    border-top: 1px solid var(--cizgi);
+    padding: 8px 16px 12px;
+}
+
+.katman-paneli::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cizgi);
+    margin: 0 auto 8px;
+}
+
+.panel-baslik {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font: 600 12px/1.4 var(--font-metin);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--soluk);
+    margin: 0 0 6px;
+}
+
+.katman-listesi {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.katman {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border: 1px solid var(--cizgi);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    background: var(--yuzey);
+}
+
+.katman input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.katman .sayi {
+    color: var(--soluk);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.katman:has(input:not(:checked)) .katman-ad {
+    color: var(--soluk);
+}
+
+/* Katman anahtarı: düğme GeoRehber pini, halka katman rengi */
+.anahtar {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--k-renk) 28%, var(--yuzey-2));
+    border: 1px solid color-mix(in srgb, var(--k-renk) 55%, transparent);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.anahtar-dugme {
+    position: absolute;
+    top: 1px;
+    left: 17px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: url("../assets/harita/pin-ic.webp") center / cover;
+    box-shadow: 0 0 0 2px var(--k-renk), 0 2px 4px rgba(0, 0, 0, 0.25);
+    transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease, box-shadow 0.25s ease, transform 0.28s ease;
+}
+
+.katman:has(input:not(:checked)) .anahtar {
+    background: var(--yuzey-2);
+    border-color: var(--cizgi);
+}
+
+.katman:has(input:not(:checked)) .anahtar-dugme {
+    left: 1px;
+    filter: grayscale(1) opacity(0.55);
+    box-shadow: 0 0 0 2px var(--cizgi), 0 1px 2px rgba(0, 0, 0, 0.2);
+    transform: rotate(-90deg);
+}
+
+.katman:hover .anahtar-dugme {
+    transform: scale(1.08);
+}
+
+.katman:has(input:not(:checked)):hover .anahtar-dugme {
+    transform: rotate(-90deg) scale(1.08);
+}
+
+.katman:has(input:focus-visible) {
+    outline: 2px solid var(--gr-1);
+    outline-offset: 2px;
+}
+
+/* ---------- İş listesi ---------- */
+
+.bolum {
+    padding: 32px 0;
+}
+
+.bolum-baslik {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.bolum-baslik h2 {
+    font-size: 20px;
+}
+
+.bolum-baslik .ek {
+    font-size: 13px;
+    color: var(--soluk);
+}
+
+.is-listesi {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.is {
+    position: relative;
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    padding: 10px;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-left: 3px solid var(--k-renk);
+    border-radius: var(--cerceve);
+}
+
+.is:hover {
+    box-shadow: var(--golge);
+}
+
+.is-gorsel {
+    aspect-ratio: 8 / 5;
+    border-radius: 6px;
+    overflow: hidden;
+    align-self: start;
+}
+
+.is-gorsel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.yer-tutucu {
+    display: grid;
+    place-items: center;
+    height: 100%;
+}
+
+.yer-tutucu img {
+    width: 36%;
+    height: auto;
+    opacity: 0.85;
+}
+
+.is-govde {
+    min-width: 0;
+}
+
+.is-ust {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--soluk);
+    margin-bottom: 2px;
+}
+
+.is-ust .nokta {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--k-renk);
+}
+
+.is h3 {
+    font-size: 16px;
+}
+
+.is h3 a {
+    text-decoration: none;
+}
+
+/* Kartın tamamı tıklanabilir */
+.is h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.is p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--soluk);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.is-etiketler {
+    display: none;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.is-etiketler li {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--yuzey-2);
+    color: var(--soluk);
+}
+
+.haritada-goster {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--vurgu);
+    font: 600 13px/1.4 var(--font-metin);
+    cursor: pointer;
+}
+
+.harita-yok .haritada-goster {
+    display: none;
+}
+
+.bos-mesaj {
+    padding: 20px;
+    text-align: center;
+    color: var(--soluk);
+    border: 1px dashed var(--cizgi);
+    border-radius: var(--cerceve);
+}
+
+/* ---------- Atölye notları ---------- */
+
+.notlar {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 16px;
+    border-left: 2px solid var(--cizgi);
+}
+
+.notlar li {
+    position: relative;
+    padding: 0 0 14px 4px;
+}
+
+.notlar li::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--zemin);
+    border: 2px solid var(--gr-2);
+}
+
+.notlar time {
+    display: block;
+    font-size: 12px;
+    color: var(--soluk);
+    font-variant-numeric: tabular-nums;
+}
+
+.notlar .metin {
+    font-size: 15px;
+}
+
+.notlar a {
+    color: var(--vurgu);
+}
+
+/* ---------- Hakkında ---------- */
+
+.hakkinda {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: var(--cerceve);
+}
+
+.hakkinda img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+}
+
+.hakkinda h2 {
+    font-size: 16px;
+}
+
+.hakkinda p {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--soluk);
+}
+
+.hakkinda a {
+    color: var(--vurgu);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ---------- İletişim ve alt bilgi ---------- */
+
+.alt {
+    padding: 24px 0 14px;
+    background: var(--yuzey);
+    border-top: 1px solid var(--cizgi);
+}
+
+/* Alt bilgi de üst çubuk gibi tam genişliktedir. */
+.alt .kap {
+    max-width: none;
+    padding: 0 16px;
+}
+
+.alt-izgara {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+/* Alt bilgide marka kitindeki yatay, isimli logo; koyu temada beyaz yazılı sürümü görünür. */
+.alt-marka img {
+    width: auto;
+    height: 44px;
+    margin: 0 auto;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.alt-marka:hover img {
+    transform: translateY(-3px);
+}
+
+.alt-logo.koyu,
+body.dark .alt-logo.acik {
+    display: none;
+}
+
+body.dark .alt-logo.koyu {
+    display: block;
+}
+
+.alt-marka p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--soluk);
+}
+
+.sosyal-liste {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sosyal bağlantılar kendi marka renkleriyle, yalnızca simge olarak gösterilir */
+.sosyal {
+    --marka: #004AAD;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--marka);
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+}
+
+.sosyal svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sosyal.linkedin { --marka: #0A66C2; }
+.sosyal.youtube { --marka: #FF0000; }
+.sosyal.whatsapp { --marka: #25D366; }
+.sosyal.instagram {
+    --marka: #DD2A7B;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.sosyal:hover,
+.sosyal:focus-visible {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--marka) 45%, transparent);
+}
+
+/* Üzerine gelince küçük bir etiket görünür */
+.sosyal::after {
+    content: attr(data-ipucu);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--metin);
+    color: var(--zemin);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.sosyal:hover::after,
+.sosyal:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Alt bilgide topluluk çağrısı */
+.alt-topluluk {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+}
+
+.alt-baslik {
+    margin: 0;
+    font-size: 13px;
+    color: var(--soluk);
+}
+
+.dugme .tg {
+    flex: none;
+}
+
+.sosyal.telegram {
+    color: #229ED9;
+}
+
+.telif {
+    margin: 18px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--cizgi);
+    font-size: 12px;
+    color: var(--soluk);
+    text-align: center;
+}
+
+.telif .ayrac {
+    margin: 0 6px;
+}
+
+/* Menüden bir bölüme gidilince o bölüm kısa bir an vurgulanır.
+   Hakkında ve İletişim sayfa sonunda aynı kaydırma noktasına düştüğü için hangisine gelindiği böyle anlaşılır. */
+.hedef-vurgu .hakkinda {
+    animation: hedef-parla 1.4s ease-out;
+}
+
+.hedef-vurgu .sosyal-liste li {
+    animation: hedef-zipla 0.6s ease-out both;
+}
+
+.hedef-vurgu .sosyal-liste li:nth-child(2) { animation-delay: 0.08s; }
+.hedef-vurgu .sosyal-liste li:nth-child(3) { animation-delay: 0.16s; }
+.hedef-vurgu .sosyal-liste li:nth-child(4) { animation-delay: 0.24s; }
+.hedef-vurgu .sosyal-liste li:nth-child(5) { animation-delay: 0.32s; }
+.hedef-vurgu .sosyal-liste li:nth-child(6) { animation-delay: 0.4s; }
+
+@keyframes hedef-parla {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vurgu) 45%, transparent); border-color: var(--vurgu); }
+    60% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--vurgu) 0%, transparent); border-color: var(--vurgu); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes hedef-zipla {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+}
+
+/* Menünün yeni sığdığı genişlikte aralıklar biraz daralır. */
+@media (min-width: 1000px) and (max-width: 1099px) {
+    .ust-nav {
+        gap: 0;
+        margin-right: 0.25rem;
+    }
+
+    .ust-nav a {
+        padding: 0.5rem 0.55rem;
+        font-size: 0.98rem;
+    }
+
+    .ust-nav a::after {
+        left: 0.55rem;
+        right: 0.55rem;
+    }
+}
+
+/* ---------- Geodata arama kutusu (giriş) ---------- */
+
+.geodata-ara {
+    margin-top: 0;
+    padding: 12px;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: var(--cerceve);
+    box-shadow: var(--golge);
+}
+
+.geodata-ara label {
+    display: block;
+    margin-bottom: 8px;
+    font: 600 15px/1.3 var(--font-baslik);
+    color: var(--baslik);
+}
+
+.ara-satir {
+    display: flex;
+    gap: 6px;
+}
+
+.ara-satir input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--cizgi);
+    border-radius: 8px;
+    background: var(--zemin);
+    color: var(--metin);
+    font: 16px var(--font-metin);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ara-satir input:focus {
+    outline: none;
+    border-color: var(--gr-1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gr-1) 25%, transparent);
+}
+
+.ara-satir .dugme {
+    min-height: 44px;
+    padding: 8px 18px;
+    box-shadow: none;
+}
+
+.ara-not {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: var(--soluk);
+}
+
+/* ---------- Hemen kullan ve Öğren kartları ---------- */
+
+.vitrin-listesi {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.vitrin-kart {
+    display: flex;
+    flex-direction: column;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: var(--cerceve);
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.vitrin-kart:not(.pasif):hover {
+    box-shadow: var(--golge);
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--gr-1) 50%, var(--cizgi));
+}
+
+.vitrin-gorsel {
+    position: relative;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.vitrin-gorsel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.vitrin-kart:not(.pasif):hover .vitrin-gorsel img {
+    transform: scale(1.03);
+}
+
+/* Logo kırpılmadan, oranı korunarak ortada durur. */
+.vitrin-gorsel .yer-tutucu img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    height: 62%;
+    object-fit: contain;
+    translate: -50% -50%;
+}
+
+.vitrin-gorsel .yakinda-etiket {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.vitrin-govde {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    padding: 16px;
+}
+
+.vitrin-govde h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.vitrin-govde p {
+    margin: 0;
+    color: var(--soluk);
+    font-size: 15px;
+}
+
+.vitrin-govde .vitrin-not {
+    font-size: 12.5px;
+}
+
+.vitrin-govde .dugme {
+    align-self: flex-start;
+    margin-top: auto;
+    box-shadow: none;
+}
+
+.vitrin-govde > p:last-of-type {
+    margin-bottom: 10px;
+}
+
+.vitrin-kart.pasif .vitrin-gorsel {
+    filter: grayscale(0.6);
+    opacity: 0.8;
+}
+
+/* "Yakında" etiketi ve pasif düğmeler */
+.yakinda-etiket {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gr-2) 16%, var(--yuzey));
+    color: var(--gr-2);
+    border: 1px solid color-mix(in srgb, var(--gr-2) 35%, transparent);
+    font: 600 11px/1.5 var(--font-metin);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+body.dark .yakinda-etiket {
+    color: #5fd0c4;
+}
+
+.dugme.pasif {
+    cursor: not-allowed;
+    background: var(--yuzey-2);
+    border-color: var(--cizgi);
+    color: var(--soluk);
+    box-shadow: none;
+}
+
+.dugme.pasif .yakinda-etiket {
+    margin-left: 4px;
+}
+
+/* ---------- Çalışmalar: filtre çipleri ve "Daha fazla göster" ---------- */
+
+/* Telefonda kartlarda görsel üstte, tam genişlikte durur; metin altında. */
+@media (max-width: 719px) {
+    .is {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .is-gorsel {
+        aspect-ratio: 16 / 9;
+    }
+
+    .vitrin-govde {
+        padding: 14px;
+    }
+
+    .filtre-cipleri {
+        width: 100%;
+    }
+}
+
+.bolum-baslik:has(.filtre-cipleri) {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.capa {
+    position: relative;
+    display: block;
+    top: -8px;
+}
+
+.filtre-cipleri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filtre-cipleri button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 4px 12px;
+    border: 1px solid var(--cizgi);
+    border-radius: 999px;
+    background: var(--yuzey);
+    color: var(--metin);
+    font: 500 13px/1.2 var(--font-metin);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filtre-cipleri button[style]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--k-renk);
+}
+
+.filtre-cipleri button:hover {
+    border-color: var(--gr-1);
+}
+
+.filtre-cipleri button[aria-pressed="true"] {
+    background: var(--vurgu);
+    border-color: var(--vurgu);
+    color: var(--vurgu-metin);
+}
+
+.filtre-cipleri button[aria-pressed="true"]::before {
+    background: currentColor;
+}
+
+.dugme.devam {
+    display: flex;
+    margin: 16px auto 0;
+    box-shadow: none;
+}
+
+.dugme.devam.gizli {
+    display: none;
+}
+
+/* ---------- Topluluk ---------- */
+
+.topluluk-ust {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 16px;
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(120% 140% at 100% 0%, rgba(72, 149, 223, 0.55), transparent 55%),
+        linear-gradient(135deg, #004AAD 0%, #1D3F8F 45%, #279087 100%);
+}
+
+.topluluk-ust h2 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    color: #fff;
+}
+
+.topluluk-ust p {
+    margin: 0;
+    max-width: 52ch;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.topluluk-cagri {
+    margin-top: 16px;
+}
+
+.topluluk-cagri .dugme {
+    box-shadow: none;
+}
+
+.topluluk-cagri .dugme.ana {
+    background: #fff;
+    border-color: #fff;
+    color: #004AAD;
+}
+
+.topluluk-cagri .dugme.pasif {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+
+.topluluk-cagri .yakinda-etiket {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+}
+
+.topluluk-ust .yakinda-notu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.nabiz {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7CF0C4;
+}
+
+.nabiz::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #7CF0C4;
+    animation: halka 1.8s ease-out infinite;
+}
+
+@keyframes halka {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(3); opacity: 0; }
+}
+
+.topluluk-simge {
+    display: none;
+}
+
+.topluluk-simge svg {
+    width: 100%;
+    height: 100%;
+}
+
+.topluluk-izgara {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.topluluk-kart {
+    padding: 16px;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: var(--cerceve);
+}
+
+.topluluk-kart h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.topluluk-kart p {
+    margin: 0;
+    color: var(--soluk);
+    font-size: 15px;
+}
+
+.topluluk-kart .dugme {
+    margin-top: 12px;
+    box-shadow: none;
+}
+
+.topluluk-kart .ust-etiket {
+    display: block;
+    margin-bottom: 4px;
+    font: 600 11px/1.4 var(--font-metin);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gr-2);
+}
+
+.yayin {
+    border-left: 3px solid var(--gr-2);
+}
+
+.yayin .yayin-zaman {
+    margin-bottom: 6px;
+    color: var(--metin);
+    font-weight: 600;
+}
+
+.gecmis-listesi {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.gecmis-listesi li {
+    display: grid;
+    gap: 2px;
+}
+
+.gecmis-listesi time {
+    font-size: 12px;
+    color: var(--soluk);
+}
+
+.gecmis-listesi a {
+    color: var(--metin);
+    font-weight: 500;
+}
+
+.kart-ust {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.kart-ust h3 {
+    margin: 0;
+}
+
+.harita-karti {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Yanında başka kart yoksa topluluk haritası kartı tam genişlikte durur. */
+.topluluk-izgara:not(:has(> .topluluk-kart:not(.gizli):not(.harita-karti))) .harita-karti {
+    grid-column: 1 / -1;
+}
+
+.kart-eylem {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.acilir-yazar {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--soluk);
+}
+
+.katman.pasif {
+    cursor: default;
+    opacity: 0.75;
+}
+
+.katman.pasif .anahtar {
+    opacity: 0.5;
+}
+
+.katman .yakinda-etiket {
+    margin-left: auto;
+    font-size: 10px;
+}
+
+/* ---------- Hareket ---------- */
+
+/* Sayfalar arası yumuşak geçiş (destekleyen tarayıcılarda) */
+@view-transition {
+    navigation: auto;
+}
+
+.dugme,
+.katman,
+.is,
+.haritada-goster,
+.tema-dugme,
+.ust-nav a {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dugme:hover {
+    transform: translateY(-1px);
+}
+
+.dugme:active,
+.katman:active {
+    transform: scale(0.97);
+}
+
+.tema-dugme:hover svg {
+    transform: rotate(20deg);
+}
+
+.tema-dugme svg {
+    transition: transform 0.4s ease;
+}
+
+.is:hover {
+    transform: translateY(-2px);
+}
+
+.is-gorsel img {
+    transition: transform 0.5s ease;
+}
+
+.is:hover .is-gorsel img {
+    transform: scale(1.05);
+}
+
+.haritada-goster:hover {
+    color: var(--gr-2);
+}
+
+/* Harita yüklenince ızgaranın üzerinde yavaşça belirir */
+#harita .maplibregl-canvas {
+    animation: belir 0.6s ease both;
+}
+
+/* Açılır pencere arama kutusunun ve katman panelinin üstünde durur. */
+.harita-alani .maplibregl-popup {
+    z-index: 3;
+    animation: acil 0.22s ease-out both;
+}
+
+@keyframes belir {
+    from { opacity: 0; }
+}
+
+@keyframes acil {
+    from { opacity: 0; translate: 0 6px; }
+}
+
+.harita-bilgi {
+    animation: kay 0.5s 0.1s ease-out both;
+}
+
+@keyframes kay {
+    from { opacity: 0; translate: 0 -8px; }
+}
+
+/* Kaydırırken kartlar hafifçe yükselerek gelir; desteklemeyen tarayıcıda içerik normal görünür */
+@supports (animation-timeline: view()) {
+    .is,
+    .notlar li,
+    .hakkinda {
+        animation: yuksel linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+    }
+
+    @keyframes yuksel {
+        from { opacity: 0; translate: 0 18px; }
+    }
+}
+
+/* ---------- Harita kontrolleri ve açılır pencere ---------- */
+
+.harita-alani .maplibregl-popup-content {
+    padding: 0;
+    border-radius: var(--cerceve);
+    overflow: hidden;
+    background: var(--yuzey);
+    color: var(--metin);
+    box-shadow: var(--golge);
+    font-family: var(--font-metin);
+}
+
+.harita-alani .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.harita-alani .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.harita-alani .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+    border-top-color: var(--yuzey);
+}
+
+.harita-alani .maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.harita-alani .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.harita-alani .maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+    border-bottom-color: var(--yuzey);
+}
+
+.harita-alani .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+    border-right-color: var(--yuzey);
+}
+
+.harita-alani .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+    border-left-color: var(--yuzey);
+}
+
+.harita-alani .maplibregl-popup-close-button {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 0 0 0 8px;
+}
+
+.acilir img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.acilir-govde {
+    padding: 10px 12px 12px;
+}
+
+.acilir-govde .is-ust {
+    margin-bottom: 2px;
+}
+
+.acilir h3 {
+    font-size: 15px;
+}
+
+.acilir p {
+    margin: 4px 0 10px;
+    font-size: 13px;
+    color: var(--soluk);
+}
+
+/* Aynı konumdaki kayıtların listesi */
+.acilir.kume {
+    padding: 10px 6px 8px;
+    min-width: 220px;
+}
+
+.kume-ust {
+    margin: 0 8px 6px;
+    padding-right: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--soluk);
+}
+
+.acilir.kume ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: min(260px, 40svh);
+    overflow-y: auto;
+}
+
+.kume-satir {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    color: var(--metin);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: background-color 0.15s ease;
+}
+
+a.kume-satir:hover,
+a.kume-satir:focus-visible {
+    background: var(--yuzey-2);
+}
+
+.kume-satir .nokta {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--k-renk);
+}
+
+a.kume-satir::after {
+    content: "›";
+    margin-left: auto;
+    color: var(--soluk);
+    font-size: 16px;
+}
+
+.harita-alani .acilir.kume + .maplibregl-popup-close-button,
+.harita-alani .maplibregl-popup-content:has(.kume) .maplibregl-popup-close-button {
+    background: transparent;
+    color: var(--soluk);
+}
+
+body.dark .harita-alani .maplibregl-ctrl-group {
+    background: var(--yuzey);
+}
+
+/* Koyu temada harita üstündeki kutular altlıktan ayrılsın diye çerçeveleri belirginleşir. */
+body.dark .harita-alani .geodata-ara,
+body.dark .harita-alani .durum-cubugu,
+body.dark .harita-alani .yukleme-metin,
+body.dark .katman-paneli,
+body.dark .harita-alani .maplibregl-ctrl-group,
+body.dark .harita-alani .maplibregl-ctrl-attrib {
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+
+body.dark .harita-alani .maplibregl-ctrl-group button + button {
+    border-top-color: var(--cizgi);
+}
+
+body.dark .harita-alani .maplibregl-ctrl button .maplibregl-ctrl-icon {
+    filter: invert(1);
+}
+
+body.dark .harita-alani .maplibregl-ctrl-attrib {
+    background: rgba(21, 24, 29, 0.8);
+    color: var(--soluk);
+}
+
+body.dark .harita-alani .maplibregl-ctrl-attrib a {
+    color: var(--soluk);
+}
+
+body.dark .harita-alani .maplibregl-ctrl-attrib-button {
+    filter: invert(1);
+}
+
+body.dark .harita-alani .maplibregl-ctrl-scale {
+    background: rgba(21, 24, 29, 0.8);
+    color: var(--soluk);
+    border-color: var(--soluk);
+}
+
+.harita-alani .maplibregl-ctrl-bottom-left {
+    bottom: 70px;
+}
+
+.harita-alani .maplibregl-ctrl-bottom-right {
+    bottom: 14px;
+}
+
+.giris {
+    position: relative;
+}
+
+/* Mobilde yakınlaştırma iki parmakla yapılır; düğmeler marka satırıyla çakışmasın */
+.harita-alani .maplibregl-ctrl-top-right {
+    display: none;
+}
+
+/* ---------- Geniş ekranlar ---------- */
+
+@media (min-width: 720px) {
+    .is-listesi {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vitrin-listesi {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .vitrin-listesi.ikili {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .topluluk-izgara {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topluluk-ust {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 32px;
+    }
+
+    .topluluk-simge {
+        display: block;
+        width: 132px;
+        height: 132px;
+        padding: 26px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+    }
+
+    .is {
+        grid-template-columns: 168px 1fr;
+    }
+
+    .is-etiketler {
+        display: flex;
+    }
+
+
+}
+
+/* Yedi bölümlük menü 1000 pikselden dar ekranlarda açılır menüde durur. */
+@media (min-width: 1000px) {
+    .ust-nav {
+        display: flex;
+    }
+
+    .menu-dugmesi,
+    .mobil-menu {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .marka {
+        flex: none;
+    }
+
+    .marka {
+        font-size: 2.25rem;
+    }
+
+    .marka img {
+        height: 4rem;
+    }
+}
+
+@media (min-width: 960px) {
+
+    .harita-bilgi {
+        left: 24px;
+        top: 24px;
+        right: auto;
+        width: 420px;
+    }
+
+    .durum-cubugu {
+        bottom: 8px;
+    }
+
+    .harita-alani .maplibregl-ctrl-top-right {
+        display: block;
+    }
+
+    .harita-alani .maplibregl-ctrl-bottom-left {
+        bottom: 30px;
+    }
+
+    .harita-alani .maplibregl-ctrl-bottom-right {
+        bottom: 0;
+    }
+
+    /* Öğren kartları geniş ekranda yatay durur; görsel solda. */
+    .vitrin-listesi.ikili .vitrin-kart {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+    }
+
+    .vitrin-listesi.ikili .vitrin-gorsel {
+        aspect-ratio: auto;
+        min-height: 150px;
+        border-bottom: 0;
+        border-right: 1px solid var(--cizgi);
+    }
+
+    /* Masaüstünde katman paneli haritanın üzerinde durur */
+    .katman-paneli {
+        position: absolute;
+        top: 24px;
+        right: 56px;
+        width: 240px;
+        margin: 0;
+        border: 1px solid var(--cizgi);
+        border-radius: var(--cerceve);
+        box-shadow: var(--golge);
+        padding: 12px;
+    }
+
+    .katman-paneli::before {
+        display: none;
+    }
+
+    .katman-listesi {
+        flex-direction: column;
+    }
+
+    .katman {
+        border-radius: 8px;
+        border-color: transparent;
+    }
+
+    .katman:hover {
+        background: var(--yuzey-2);
+    }
+
+    .katman .sayi {
+        margin-left: auto;
+    }
+
+
+
+    .bolum {
+        padding: 48px 0;
+    }
+
+    .alt-izgara {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        text-align: left;
+    }
+
+    .alt-marka {
+        justify-self: start;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .alt-marka img {
+        margin: 0;
+    }
+
+    .alt-marka p {
+        margin: 0;
+    }
+
+    .alt-topluluk {
+        justify-self: end;
+        justify-items: end;
+    }
+
+    .telif {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}

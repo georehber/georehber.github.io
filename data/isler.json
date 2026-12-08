@@ -1,0 +1,454 @@
+{
+  "katmanlar": [
+    {
+      "id": "analiz",
+      "ad": "Analizler",
+      "renk": "#004AAD"
+    },
+    {
+      "id": "web-harita",
+      "ad": "Web haritaları",
+      "renk": "#279087"
+    },
+    {
+      "id": "topluluk",
+      "ad": "Topluluk",
+      "renk": "#068B2F"
+    }
+  ],
+  "isler": [
+    {
+      "id": "kurtulustan-kurulusa",
+      "baslik": "Kurtuluştan Kuruluşa",
+      "bolum": "calisma",
+      "katman": "web-harita",
+      "ozet": "Atatürk'ün 1919-1923 arasındaki yolculuklarını gün gün izleyen etkileşimli zaman haritası.",
+      "konum": {
+        "lat": 41.0064,
+        "lng": 28.9759,
+        "etiket": "İstanbul"
+      },
+      "gorsel": "/assets/portfolyo/kurtulustan-kurulusa.webp?v=20261207",
+      "link": "https://georehber.com/kurtulustan-kurulusa/",
+      "dis_link": false,
+      "etiketler": [
+        "ArcGIS Online",
+        "Zaman haritası"
+      ],
+      "tarih": null,
+      "one_cikan": false
+    },
+    {
+      "id": "geodata",
+      "baslik": "Geodata",
+      "bolum": "kullan",
+      "ozet": "Türkiye için coğrafi veri arama rehberi: doğrulanmış açık kaynağı ve indirme yolunu gösterir.",
+      "kart_ozet": "Aradığın veriyi yaz; açık kaynağını, nereden indireceğini ve nasıl keseceğini gör.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/geodata.webp",
+      "link": "https://geodata.georehber.com/",
+      "dis_link": true,
+      "etiketler": [
+        "Açık veri",
+        "Supabase"
+      ],
+      "tarih": null,
+      "one_cikan": false,
+      "eylem": "Veri ara",
+      "durum": "yayinda"
+    },
+    {
+      "id": "cbs-uzmanlik-sorulari",
+      "baslik": "CBS Uzmanlık Soruları",
+      "bolum": "kullan",
+      "ozet": "CBS Uzmanı (Seviye 6) sınavına hazırlık: veri setli ve çözümlü 4 ArcGIS Pro uygulama denemesi ile 2 teorik deneme.",
+      "kart_ozet": "Veri setleri ve adım adım çözümleriyle 4 ArcGIS Pro uygulama denemesi ve 2 teorik deneme.",
+      "not": "Resmî sınav soruları değildir, hazırlık amaçlıdır.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/cbs-s6.webp",
+      "link": "/cbs-s6-arcgispro/",
+      "dis_link": false,
+      "etiketler": ["ArcGIS Pro", "Sınav hazırlığı"],
+      "tarih": null,
+      "one_cikan": false,
+      "eylem": "Soru çöz",
+      "durum": "yakinda"
+    },
+    {
+      "id": "hatay-kent-rehberi",
+      "baslik": "Hatay Kent Rehberi",
+      "bolum": "calisma",
+      "katman": "web-harita",
+      "ozet": "Sağlık noktaları ve gezilecek yerleri arama, filtreleme ve \"yakınımda ne var\" listesiyle sunan kent atlası.",
+      "konum": {
+        "lat": 36.2037,
+        "lng": 36.1638,
+        "etiket": "Antakya, Hatay"
+      },
+      "gorsel": "/assets/portfolyo/hatay-kent-rehberi.webp?v=20261207",
+      "link": "/hatay-kent-rehberi/",
+      "dis_link": false,
+      "etiketler": [
+        "ArcGIS Online",
+        "Web CBS"
+      ],
+      "tarih": null,
+      "one_cikan": false
+    },
+    {
+      "id": "guvenli-sehir",
+      "baslik": "Güvenli Şehir Bilgi Sistemi",
+      "bolum": "calisma",
+      "katman": "web-harita",
+      "ozet": "Risk bildirimlerinin ısı haritasına dönüştüğü katılımcı web CBS platformu.",
+      "konum": {
+        "lat": 38.5811,
+        "lng": 26.9634,
+        "etiket": "Menemen, İzmir"
+      },
+      "gorsel": "/assets/portfolyo/guvenli-sehir.webp?v=20261207",
+      "link": "/guvenli-sehir/",
+      "dis_link": false,
+      "etiketler": [
+        "Survey123",
+        "ArcGIS Online",
+        "Web CBS"
+      ],
+      "tarih": null,
+      "one_cikan": false
+    },
+    {
+      "id": "qgis-eklentileri",
+      "baslik": "QGIS Otomasyon ve Analiz Eklentileri",
+      "bolum": "kullan",
+      "ozet": "Nüfus, Lokasyon Haritası, Risk & Uygunluk ve Tema: tekrarlayan CBS işlerini hızlandıran dört QGIS eklentisi.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/qgis-eklentileri.webp?v=20261207-20",
+      "link": "/qgis-eklentileri.html",
+      "dis_link": false,
+      "etiketler": [
+        "QGIS",
+        "PyQGIS"
+      ],
+      "tarih": null,
+      "one_cikan": true,
+      "eylem": "İndir",
+      "kart_ozet": "Nüfus ekleme, lokasyon haritası, uygunluk analizi ve arayüz temaları için dört ücretsiz eklenti.",
+      "durum": "yayinda"
+    },
+    {
+      "id": "bayburt-ges",
+      "baslik": "Bayburt İli GES Uygunluk Analizi",
+      "bolum": "calisma",
+      "katman": "analiz",
+      "ozet": "Güneş enerjisi santrali kurulumu için çok kriterli mekânsal uygunluk analizi.",
+      "konum": {
+        "lat": 40.2552,
+        "lng": 40.2205,
+        "etiket": "Bayburt"
+      },
+      "gorsel": "/assets/projeler/bayburt-ges-kart.webp",
+      "link": "/bayburt-ges.html",
+      "dis_link": false,
+      "etiketler": [
+        "ArcGIS Pro",
+        "AHP",
+        "Weighted Sum"
+      ],
+      "tarih": null,
+      "one_cikan": false,
+      "sayfa_ozet": "Bayburt'ta güneş enerjisi santrali kurulabilecek alanları sekiz kritere göre inceledim. Kriterleri AHP ile ağırlıklandırıp ArcGIS Pro'da Model Builder ile tek bir uygunluk haritasında birleştirdim. İl alanının yaklaşık dörtte biri (%24,2) en yüksek uygunluk sınıfına girdi.",
+      "sonuc_gorsel": {
+        "src": "/assets/projeler/bayburt-ges-sonuc.webp",
+        "kucuk": "/assets/projeler/bayburt-ges-sonuc-kucuk.webp",
+        "genislik": 1240,
+        "yukseklik": 1028,
+        "alt": "Bayburt ili güneş enerjisi santraline uygun alanlar haritası: beş uygunluk sınıfı"
+      },
+      "dagilim": {
+        "baslik": "Uygunluk sınıflarının alan payı",
+        "birim": "%",
+        "sinifler": [
+          {
+            "ad": "En yüksek uygunluk",
+            "deger": 24.2,
+            "renk": "#3AA2D1"
+          },
+          {
+            "ad": "Yüksek uygunluk",
+            "deger": 36.5,
+            "renk": "#A9CEAA"
+          },
+          {
+            "ad": "Orta uygunluk",
+            "deger": 20.3,
+            "renk": "#F8FC9B"
+          },
+          {
+            "ad": "Düşük uygunluk",
+            "deger": 15.6,
+            "renk": "#FCA149"
+          },
+          {
+            "ad": "Uygun değil",
+            "deger": 3.3,
+            "renk": "#E50201"
+          }
+        ]
+      },
+      "agirliklar": {
+        "baslik": "Kriter ağırlıkları (AHP)",
+        "kalemler": [
+          [
+            "Güneş ışınımı",
+            38.26
+          ],
+          [
+            "Eğim",
+            22.07
+          ],
+          [
+            "Bakı",
+            13.8
+          ],
+          [
+            "Arazi kullanımı",
+            9.38
+          ],
+          [
+            "Enerji hatlarına uzaklık",
+            6.41
+          ],
+          [
+            "Yollara uzaklık",
+            5.25
+          ],
+          [
+            "Akarsulara uzaklık",
+            2.97
+          ],
+          [
+            "Göllere uzaklık",
+            1.87
+          ]
+        ]
+      },
+      "ek_gorseller": [
+        {
+          "src": "/assets/projeler/bayburt-ges-kriterler.webp",
+          "genislik": 1740,
+          "yukseklik": 984,
+          "alt": "Sekiz kriter haritası",
+          "aciklama": "Kriter haritaları. Bu haritalarda kırmızı uygun olmayan, mavi uygun alanları gösterir."
+        },
+        {
+          "src": "/assets/projeler/bayburt-ges-model.webp",
+          "genislik": 1504,
+          "yukseklik": 760,
+          "alt": "Model Builder analiz akışı",
+          "aciklama": "Model Builder akışı: veriler, mesafe analizi, yeniden sınıflandırma, ağırlıklı toplam."
+        }
+      ],
+      "bilgi": {
+        "kriterler": "Güneş ışınımı, eğim, bakı, arazi kullanımı; yollara, enerji hatlarına, göllere ve akarsulara uzaklık",
+        "veri": "Güneş ışınımı: Global Solar Atlas (2024, 30 m) · Eğim, bakı ve akarsular: Sayısal Yükseklik Modeli (30 m) · Arazi kullanımı: Esri Living Atlas (2023, 30 m) · Yollar, enerji hatları ve göller: OpenStreetMap (2024)",
+        "yontem": "AHP ile ağırlıklandırma, mesafe analizi (Distance Accumulation), yeniden sınıflandırma (Reclassify), ağırlıklı toplam (Weighted Sum)",
+        "arac": "ArcGIS Pro, Model Builder",
+        "sonuc": "Alanın %24,2'si en yüksek, %36,5'i yüksek uygunlukta",
+        "ekip": null,
+        "danisman": "Dr. Şevki Danacıoğlu",
+        "baglam": "İzmir Bakırçay Üniversitesi Coğrafya Bölümü, poster ve çalışma raporu",
+        "donem": null,
+        "tarih": null
+      },
+      "sinirliliklar": null,
+      "pdf": "/portfolyo/ders/bayburt-ges-uygunluk-analizi.pdf",
+      "poster": {
+        "src": "/assets/projeler/bayburt-ges-poster.webp",
+        "genislik": 3000,
+        "yukseklik": 4200
+      }
+    },
+    {
+      "id": "arta-kalanlar",
+      "baslik": "Arta Kalanlar",
+      "bolum": "calisma",
+      "katman": "web-harita",
+      "ozet": "Türkiye'de tehlike altındaki memeli türlerini IUCN verileriyle haritalayan StoryMap.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/arta-kalanlar.webp",
+      "link": "https://storymaps.arcgis.com/stories/1e30b8bdacc247a5ad81db688fe236a5",
+      "dis_link": true,
+      "etiketler": [
+        "ArcGIS StoryMaps"
+      ],
+      "tarih": null,
+      "one_cikan": false
+    },
+    {
+      "id": "meke-maari",
+      "baslik": "Meke Maarı Zamansal Değişim Analizi",
+      "bolum": "calisma",
+      "katman": "analiz",
+      "ozet": "Meke Gölü'nün kuraklıkla geçirdiği değişimi uydu görüntüleriyle yıllar bazında inceleyen çalışma.",
+      "konum": {
+        "lat": 37.6855,
+        "lng": 33.6403,
+        "etiket": "Karapınar, Konya"
+      },
+      "gorsel": "/assets/projeler/meke-maari-kart.webp",
+      "link": "/meke-maari.html",
+      "dis_link": false,
+      "etiketler": [
+        "Uzaktan Algılama",
+        "MNDWI",
+        "ArcGIS Pro"
+      ],
+      "tarih": null,
+      "one_cikan": false,
+      "sayfa_ozet": "\"Dünyanın Nazar Boncuğu\" olarak bilinen Meke Gölü, kaynaklara göre kuraklık ve kontrolsüz yeraltı suyu kullanımı nedeniyle 2000'lerden beri hızla kuruyor (MEVKA, 2012; Akköz, 2017). Gölün 1990–2015 arasındaki değişimini Landsat görüntüleri ve MNDWI ile beşer yıllık aralıklarla inceledik. Su yüzeyi bu dönemde yaklaşık %73 küçüldü; 2025 görüntüsünde göl tamamen kurumuş görünüyor.",
+      "sonuc_gorsel": {
+        "src": "/assets/projeler/meke-maari-su-yuzeyi.webp",
+        "kucuk": null,
+        "genislik": 442,
+        "yukseklik": 442,
+        "alt": "Meke Maarı uydu görüntüsü üzerinde belirlenen su yüzeyi",
+        "yuvarlak": true
+      },
+      "seri": {
+        "baslik": "Su yüzeyi alanı, 1990 = 100",
+        "kalemler": [
+          [
+            "1990",
+            100
+          ],
+          [
+            "1995",
+            101.9
+          ],
+          [
+            "2000",
+            97.2
+          ],
+          [
+            "2005",
+            92.0
+          ],
+          [
+            "2010",
+            70.3
+          ],
+          [
+            "2015",
+            27.3
+          ]
+        ],
+        "not": "Posterdeki alan değerlerinden hesaplandı."
+      },
+      "ek_gorseller": [
+        {
+          "src": "/assets/projeler/meke-maari-1990-2015.webp",
+          "genislik": 390,
+          "yukseklik": 133,
+          "alt": "Meke Gölü su yüzeyi 1990 ve 2015",
+          "aciklama": "Su yüzeyi: solda 1990, sağda 2015."
+        },
+        {
+          "src": "/assets/projeler/meke-maari-tpi.webp",
+          "genislik": 248,
+          "yukseklik": 187,
+          "alt": "Meke Maarı Topografik Pozisyon İndeksi haritası",
+          "aciklama": "Topografik Pozisyon İndeksi (TPI): krater, geçiş zonu, üst yamaç ve sırt/koni yapıları."
+        }
+      ],
+      "bilgi": {
+        "kriterler": null,
+        "veri": "Landsat 5 ve 8 uydu görüntüleri, Ağustos ayı (USGS) · SRTM 1 arc-second sayısal yükseklik modeli (NASA JPL)",
+        "yontem": "MNDWI ile su yüzeyinin ayrılması, yıllara göre alan karşılaştırması, Topografik Pozisyon İndeksi (TPI) ile dört morfolojik sınıf",
+        "arac": "ArcGIS Pro, ArcMap",
+        "sonuc": "Su yüzeyi 1990–2015 arasında yaklaşık %73 küçüldü",
+        "ekip": "Mehmet Ali Yanmaz, Hazal Tuna, İlker Yurdaş, Merve Demiray",
+        "danisman": null,
+        "baglam": "Poster çalışması",
+        "donem": "1990–2015, beşer yıllık aralıklarla; 2025 görüntüsü güncel durum için",
+        "tarih": null
+      },
+      "sinirliliklar": "Yıllık küçülme modeli, literatürdeki %0,77 oranına dayanır (Erener ve Yakar, 2012).",
+      "pdf": "https://raw.githubusercontent.com/georehber/projects/main/meke_maari.pdf",
+      "poster": {
+        "src": "/assets/projeler/meke-maari-poster.webp",
+        "genislik": 1489,
+        "yukseklik": 2047
+      }
+    },
+    {
+      "id": "artemis-ay-inis",
+      "baslik": "Artemis: Ay'da nereye inmeli?",
+      "bolum": "calisma",
+      "katman": "analiz",
+      "ozet": "Ay'ın güney kutbundaki aday iniş bölgelerini güneş, iletişim, buz ve eğime göre sıralayan uygunluk analizi.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/artemis-ay-inis.webp?v=20261207",
+      "link": "https://georehber.com/artemis-ay-inis/",
+      "dis_link": false,
+      "etiketler": [
+        "ArcGIS Pro",
+        "NASA LRO"
+      ],
+      "tarih": null,
+      "one_cikan": false
+    },
+    {
+      "id": "her-yerde-ataturk",
+      "baslik": "Her Yerde Atatürk",
+      "bolum": "calisma",
+      "katman": "web-harita",
+      "ozet": "Atatürk adını taşıyan caddeleri, anıtları ve ziyaretçi katkılarını tek haritada toplayan katılımcı web haritası.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/her-yerde-ataturk.webp?v=20261207",
+      "link": "https://georehber.com/her-yerde-ataturk/",
+      "dis_link": false,
+      "etiketler": [
+        "ArcGIS Online",
+        "Survey123"
+      ],
+      "tarih": null,
+      "one_cikan": false
+    },
+    {
+      "id": "udemy-arcgis-pro",
+      "baslik": "ArcGIS Pro ile Sıfırdan CBS Öğren",
+      "bolum": "ogren",
+      "ozet": "Veri ekleme, öznitelik tablosu, join, DEM, eğim, bakı ve harita çıktısıyla temelden başlayan Udemy kursu.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/udemy-kapak.webp",
+      "link": "https://www.udemy.com/course/arcgis-pro-georehber/?referralCode=47108E9DAFE854ECC196",
+      "dis_link": true,
+      "etiketler": [
+        "ArcGIS Pro",
+        "Udemy"
+      ],
+      "tarih": null,
+      "one_cikan": true,
+      "eylem": "Kursa git",
+      "kart_ozet": "Veri eklemeden harita çıktısına kadar temelden başlayan Udemy kursu."
+    },
+    {
+      "id": "youtube",
+      "baslik": "YouTube uygulama videoları",
+      "bolum": "ogren",
+      "ozet": "NDVI, güneş radyasyonu, Survey123 ve Experience Builder gibi konularda kısa uygulamalı anlatımlar.",
+      "konum": null,
+      "gorsel": "/assets/portfolyo/youtube-kanal.webp",
+      "link": "https://www.youtube.com/@georehber/",
+      "dis_link": true,
+      "etiketler": [
+        "YouTube"
+      ],
+      "tarih": null,
+      "one_cikan": false,
+      "eylem": "Kanala git",
+      "kart_ozet": "Kısa, uygulamalı CBS videoları."
+    }
+  ]
+}

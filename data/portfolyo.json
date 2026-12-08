@@ -1,0 +1,17 @@
+{
+  "projeler": [
+    { "id": "kurtulustan-kurulusa", "sira": 1 },
+    { "id": "geodata", "sira": 2 },
+    { "id": "cbs-uzmanlik-sorulari", "sira": 3 },
+    { "id": "hatay-kent-rehberi", "sira": 4 },
+    { "id": "guvenli-sehir", "sira": 5 },
+    { "id": "qgis-eklentileri", "sira": 6 },
+    { "id": "bayburt-ges", "sira": 7 },
+    { "id": "arta-kalanlar", "sira": 8 },
+    { "id": "meke-maari", "sira": 9 },
+    { "id": "artemis-ay-inis", "sira": 10 },
+    { "id": "her-yerde-ataturk", "sira": 11 }
+  ],
+  "deneyim": [],
+  "sertifikalar": []
+}

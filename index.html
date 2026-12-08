@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3NJW4TZFDZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-3NJW4TZFDZ');
+        // Sayfa geçişi yarıda kalırsa (ör. arka plandaki sekme) konsola hata düşmesin.
+        window.addEventListener('pagereveal', function (e) { if (e.viewTransition) { e.viewTransition.ready.catch(function () { }); e.viewTransition.finished.catch(function () { }); } });
+    </script>
+    <title>GeoRehber | Pratik CBS rehberin</title>
+    <meta name="description" content="Coğrafi veri bul, CBS sorularıyla çalış, analiz ve web harita örneklerini incele. Mehmet Ali Yanmaz&#x27;ın CBS atölyesi.">
+    <link rel="canonical" href="https://georehber.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GeoRehber">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:url" content="https://georehber.com/">
+    <meta property="og:title" content="GeoRehber | Pratik CBS rehberin">
+    <meta property="og:description" content="Coğrafi veri bul, CBS sorularıyla çalış, analiz ve web harita örneklerini incele. Mehmet Ali Yanmaz&#x27;ın CBS atölyesi.">
+    <meta property="og:image" content="https://georehber.com/assets/og-georehber.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="GeoRehber: Pratik CBS rehberin">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GeoRehber | Pratik CBS rehberin">
+    <meta name="twitter:description" content="Coğrafi veri bul, CBS sorularıyla çalış, analiz ve web harita örneklerini incele. Mehmet Ali Yanmaz&#x27;ın CBS atölyesi.">
+    <meta name="twitter:image" content="https://georehber.com/assets/og-georehber.png">
+    <meta name="twitter:image:alt" content="GeoRehber: Pratik CBS rehberin">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#1D3F8F">
+
+
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://georehber.com/#website",
+                "url": "https://georehber.com/",
+                "name": "GeoRehber",
+                "description": "Coğrafi veri arama, CBS soruları, analiz ve web harita örnekleri, CBS eğitimleri."
+            },
+            {
+                "@type": "Person",
+                "@id": "https://georehber.com/#mehmet-ali-yanmaz",
+                "name": "Mehmet Ali Yanmaz",
+                "jobTitle": "CBS Uzmanı",
+                "url": "https://georehber.com/",
+                "sameAs": [
+                    "https://tr.linkedin.com/in/mehmetaliyanmaz",
+                    "https://www.instagram.com/georehber",
+                    "https://www.youtube.com/@georehber/"
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js">
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/yukari.css?v=20261206-1">
+    <link rel="stylesheet" href="css/atolye.css?v=20261207-26">
+    <link rel="stylesheet" href="css/iletisim.css?v=20261207-26">
+    <link rel="modulepreload" href="js/atolye/main.js?v=20261207-26">
+</head>
+
+<body>
+    <script>
+        try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark'); } catch (e) { }
+        // Harita stili, harita kodu gelmeden indirilmeye başlar.
+        (function () {
+            var l = document.createElement('link');
+            l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous';
+            l.href = 'https://tiles.openfreemap.org/styles/' + (document.body.classList.contains('dark') ? 'dark' : 'positron');
+            document.head.appendChild(l);
+        })();
+    </script>
+
+    <header class="ust">
+        <div class="kap">
+            <a class="marka" href="/" aria-label="GeoRehber ana sayfa">
+                <img src="assets/logo.webp" alt="" width="64" height="64"><span>GEOREHBER</span>
+            </a>
+            <nav class="ust-nav" aria-label="Sayfa bölümleri">
+                <a href="#harita">Harita</a>
+                <a href="#kullan">Kullan</a>
+                <a href="#calismalar">Çalışmalar</a>
+                <a href="#ogren">Öğren</a>
+                <a href="#topluluk">Topluluk</a>
+                <a href="#hakkinda">Hakkında</a>
+                <a href="#iletisim">İletişim</a>
+            </nav>
+            <button class="tema-dugme" type="button" data-tema-dugmesi aria-label="Koyu temaya geç" title="Koyu temaya geç">
+                <svg class="gunes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" />
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+                <svg class="ay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button id="menu-dugmesi" class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-controls="mobil-menu" aria-expanded="false">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path class="cizgi-1" d="M3 6h18" />
+                    <path class="cizgi-2" d="M3 12h18" />
+                    <path class="cizgi-3" d="M3 18h18" />
+                </svg>
+            </button>
+        </div>
+        <nav id="mobil-menu" class="mobil-menu" aria-label="Sayfa bölümleri" hidden>
+            <a href="#harita">Harita</a>
+            <a href="#kullan">Kullan</a>
+            <a href="#calismalar">Çalışmalar</a>
+            <a href="#ogren">Öğren</a>
+            <a href="#topluluk">Topluluk</a>
+            <a href="#hakkinda">Hakkında</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="giris">
+            <section class="harita-alani izgara" aria-label="Çalışma haritası">
+                <div id="harita" role="region" aria-label="Etkileşimli harita"></div>
+
+                <div id="harita-yukleniyor" class="harita-yukleniyor" role="status">
+                    <span class="yukleme-metin">Harita yükleniyor</span>
+                </div>
+
+                <div class="harita-bilgi">
+                    <h1 class="ekran-okuyucu">GeoRehber: Pratik CBS rehberin</h1>
+                    <form id="geodata-ara" class="geodata-ara" action="https://geodata.georehber.com/" method="get" target="_blank" rel="noopener" role="search">
+                        <label for="geodata-sorgu">Hangi coğrafi veriyi arıyorsun?</label>
+                        <div class="ara-satir">
+                            <input id="geodata-sorgu" name="q" type="search" maxlength="300" placeholder="Örn: İzmir yol ağı verisi" autocomplete="off" enterkeyhint="search">
+                            <button class="dugme ana" type="submit">Ara</button>
+                        </div>
+                        <p class="ara-not">Geodata ile açık veri kaynağını ve indirme yolunu bul.</p>
+                    </form>
+                </div>
+
+                <p id="harita-mesaj" class="harita-mesaj gizli" role="status">
+                    Harita şu an yüklenemedi. Tüm kayıtlar aşağıda listeleniyor.
+                </p>
+                <div id="durum" class="durum-cubugu" aria-hidden="true"></div>
+            </section>
+
+            <aside class="katman-paneli" aria-labelledby="katman-baslik">
+                <h2 id="katman-baslik" class="panel-baslik">Katmanlar</h2>
+                <div id="katman-kutulari"></div>
+            </aside>
+        </div>
+
+        <section id="kullan" class="bolum" aria-labelledby="kullan-baslik">
+            <div class="kap">
+                <div class="bolum-baslik">
+                    <h2 id="kullan-baslik">Hemen kullan</h2>
+                </div>
+                <ul id="kullan-listesi" class="vitrin-listesi"></ul>
+                <noscript>
+                    <p class="bos-mesaj"><a href="https://geodata.georehber.com/">Geodata</a> · <a href="/qgis-eklentileri.html">QGIS eklentileri</a></p>
+                </noscript>
+            </div>
+        </section>
+
+        <section id="calismalar" class="bolum" aria-labelledby="calismalar-baslik">
+            <span id="isler" class="capa" aria-hidden="true"></span>
+            <div class="kap">
+                <div class="bolum-baslik">
+                    <h2 id="calismalar-baslik">Çalışmalar</h2>
+                    <div id="calismalar-filtre" class="filtre-cipleri" role="group" aria-label="Çalışmaları süz">
+                        <button type="button" data-filtre="hepsi" aria-pressed="true">Tümü</button>
+                        <button type="button" data-filtre="analiz" aria-pressed="false" style="--k-renk:#004AAD">Analizler</button>
+                        <button type="button" data-filtre="web-harita" aria-pressed="false" style="--k-renk:#279087">Web haritaları</button>
+                    </div>
+                </div>
+                <ul id="is-listesi" class="is-listesi"></ul>
+                <button id="calismalar-devam" class="dugme devam gizli" type="button" aria-controls="is-listesi" aria-expanded="false"></button>
+                <p id="liste-hatasi" class="bos-mesaj gizli">
+                    Liste şu an yüklenemedi. Çalışmalara <a href="uygulamalar.html">uygulamalar sayfasından</a> ulaşabilirsin.
+                </p>
+                <noscript>
+                    <p class="bos-mesaj">Liste için JavaScript gerekiyor. Çalışmalara <a href="uygulamalar.html">uygulamalar sayfasından</a> ulaşabilirsin.</p>
+                </noscript>
+            </div>
+        </section>
+
+        <section id="ogren" class="bolum" aria-labelledby="ogren-baslik">
+            <div class="kap">
+                <div class="bolum-baslik">
+                    <h2 id="ogren-baslik">Öğren</h2>
+                </div>
+                <ul id="ogren-listesi" class="vitrin-listesi ikili"></ul>
+            </div>
+        </section>
+
+        <section id="topluluk" class="bolum topluluk yakinda" aria-labelledby="topluluk-baslik">
+            <div class="kap">
+                <div class="topluluk-ust">
+                    <div class="topluluk-metin">
+                        <h2 id="topluluk-baslik">Topluluk</h2>
+                        <p>CBS ile uğraşan herkesin buluştuğu yer. Canlı yayınlar, soru-cevap ve paylaşılan çalışmalar Telegram'da.</p>
+                        <div class="topluluk-cagri" data-topluluk-cagri>
+                            <span class="dugme ana pasif" aria-disabled="true">Telegram'a katıl<span class="yakinda-etiket">Yakında</span></span>
+                        </div>
+                        <p class="yakinda-notu" data-topluluk-yakinda-notu><span class="nabiz" aria-hidden="true"></span>Topluluk çok yakında açılıyor.</p>
+                    </div>
+                    <div class="topluluk-simge" aria-hidden="true"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.66 18.9 19.01c-.23 1.01-.83 1.26-1.68.79l-4.63-3.41-2.23 2.15c-.25.25-.45.45-.93.45l.33-4.71 8.58-7.75c.37-.33-.08-.52-.58-.19L7.17 12.03 2.6 10.6c-.99-.31-1.01-.99.21-1.47L20.68 2.25c.83-.31 1.55.19 1.26 2.41Z"/></svg></div>
+                </div>
+
+                <div class="topluluk-izgara">
+                    <article id="siradaki-yayin" class="topluluk-kart yayin gizli"></article>
+
+                    <section id="gecmis-yayinlar" class="topluluk-kart gizli" aria-labelledby="gecmis-baslik">
+                        <h3 id="gecmis-baslik">Geçmiş yayınlar</h3>
+                        <ol id="gecmis-listesi" class="gecmis-listesi"></ol>
+                        <button id="gecmis-devam" class="dugme kucuk gizli" type="button">Tümünü gör</button>
+                    </section>
+
+                    <section id="notlar" class="topluluk-kart gizli" aria-labelledby="notlar-baslik">
+                        <h3 id="notlar-baslik">Atölye notları</h3>
+                        <ol id="not-listesi" class="notlar"></ol>
+                        <button id="notlar-devam" class="dugme kucuk gizli" type="button"></button>
+                    </section>
+
+                    <article id="topluluk-haritasi" class="topluluk-kart harita-karti">
+                        <div class="kart-ust">
+                            <h3>Topluluk haritası</h3>
+                            <span class="yakinda-etiket" data-topluluk-harita-yakinda>Yakında</span>
+                        </div>
+                        <p>Topluluk üyelerinin analizleri ve haritaları, kendi adlarıyla bu haritada yer alacak.</p>
+                        <div class="kart-eylem gizli" data-topluluk-harita-eylem></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="hakkinda" class="bolum" aria-labelledby="hakkinda-baslik">
+            <div class="kap">
+                <div class="hakkinda">
+                    <img src="assets/profile.webp" alt="Mehmet Ali Yanmaz" width="104" height="104" loading="lazy">
+                    <div>
+                        <h2 id="hakkinda-baslik">Mehmet Ali Yanmaz</h2>
+                        <p>Coğrafyacıyım, CBS ile çalışıyorum. Analiz yapıyor, web haritaları ve QGIS araçları geliştiriyor ve CBS eğitimleri hazırlıyorum.</p>
+                        <p><a href="/portfolyo/">Özgeçmiş ve çalışmalar →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="iletisim" class="bolum" aria-labelledby="iletisim-baslik">
+            <div class="kap">
+                <div class="bolum-baslik">
+                    <h2 id="iletisim-baslik">İletişim</h2>
+                </div>
+                <div class="iletisim-duzen">
+                    <aside class="iletisim-yan" aria-label="İletişim bilgileri">
+                        <p class="iletisim-ust">Bana ulaş</p>
+                        <h3>Bir sorun, fikir ya da proje mi var?</h3>
+                        <p>Soru, öneri, hata bildirimi veya iş birliği için formu doldur. Mesajın doğrudan bana ulaşır.</p>
+                        <ul class="iletisim-konular">
+                            <li><span class="iletisim-ikon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span><strong>Eklenti hatası</strong>Eklenti adını ve QGIS sürümünü yazman sorunu bulmayı kolaylaştırır.</span></li>
+                            <li><span class="iletisim-ikon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><strong>Geodata</strong>Veri kaynakları, eksikler ve öneriler.</span></li>
+                            <li><span class="iletisim-ikon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span><strong>İş birliği</strong>Harita, analiz ve proje teklifleri.</span></li>
+                            <li><span class="iletisim-ikon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span><strong>Eğitim</strong>CBS eğitimleriyle ilgili sorular.</span></li>
+                        </ul>
+                        <div class="iletisim-dogrudan">
+                            <span>Doğrudan e-posta</span>
+                            <a href="mailto:georehber01@gmail.com">georehber01@gmail.com</a>
+                        </div>
+                        <ul class="sosyal-liste iletisim-sosyal">
+                            <li><a class="sosyal eposta" href="mailto:georehber01@gmail.com" aria-label="E-posta gönder" data-ipucu="E-posta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm18 3-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></a></li>
+                            <li><a class="sosyal linkedin" href="https://tr.linkedin.com/in/mehmetaliyanmaz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-ipucu="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 9h3.55v11.45H3.56V9Z" /></svg></a></li>
+                            <li><a class="sosyal instagram" href="https://www.instagram.com/georehber" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-ipucu="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.02 4.85.07 3.25.15 4.77 1.69 4.92 4.92.05 1.27.07 1.65.07 4.85s-.02 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.05-1.65.07-4.85.07s-3.58-.02-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.05-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.18 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" /></svg></a></li>
+                            <li><a class="sosyal youtube" href="https://www.youtube.com/@georehber/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-ipucu="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" /></svg></a></li>
+                        </ul>
+                    </aside>
+                <div class="iletisim-kart">
+                    <form id="iletisim-form" class="iletisim-form" novalidate>
+                        <div class="alan">
+                            <label for="if-ad">Ad Soyad <span class="zorunlu">(zorunlu)</span></label>
+                            <input id="if-ad" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="hata-name">
+                            <p class="alan-hata" id="hata-name" aria-live="polite"></p>
+                        </div>
+                        <div class="alan">
+                            <label for="if-eposta">E-posta <span class="zorunlu">(zorunlu)</span></label>
+                            <input id="if-eposta" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="hata-email">
+                            <p class="alan-hata" id="hata-email" aria-live="polite"></p>
+                        </div>
+                        <div class="alan">
+                            <label for="if-konu">Konu <span class="zorunlu">(zorunlu)</span></label>
+                            <select id="if-konu" name="topic" required aria-describedby="hata-topic">
+                                <option value="">Seç</option>
+                                <option value="genel">Genel</option>
+                                <option value="eklenti">Eklenti hatası</option>
+                                <option value="geodata">Geodata</option>
+                                <option value="isbirligi">İş birliği / iş teklifi</option>
+                                <option value="egitim">Eğitim</option>
+                                <option value="diger">Diğer</option>
+                            </select>
+                            <p class="alan-hata" id="hata-topic" aria-live="polite"></p>
+                        </div>
+                        <div class="alan" data-eklenti-alani hidden>
+                            <label for="if-eklenti">Eklenti <span class="zorunlu">(zorunlu)</span></label>
+                            <select id="if-eklenti" name="plugin" aria-describedby="hata-plugin">
+                                <option value="">Seç</option>
+                                <option value="lokasyon-haritasi">Lokasyon Haritası</option>
+                                <option value="risk-uygunluk">Risk &amp; Uygunluk</option>
+                                <option value="nufus">Nüfus</option>
+                                <option value="tema">Tema</option>
+                            </select>
+                            <p class="alan-hata" id="hata-plugin" aria-live="polite"></p>
+                        </div>
+                        <div class="alan" data-eklenti-alani hidden>
+                            <label for="if-qgis">QGIS sürümü</label>
+                            <input id="if-qgis" name="qgisVersion" type="text" maxlength="20" placeholder="ör. 3.44.2" aria-describedby="hata-qgisVersion">
+                            <p class="alan-hata" id="hata-qgisVersion" aria-live="polite"></p>
+                        </div>
+                        <div class="alan genis">
+                            <label for="if-mesaj">Mesaj <span class="zorunlu">(zorunlu)</span></label>
+                            <textarea id="if-mesaj" name="message" maxlength="2000" required aria-describedby="mesaj-sayac hata-message"></textarea>
+                            <p class="sayac" id="mesaj-sayac" aria-live="polite"></p>
+                            <p class="alan-hata" id="hata-message" aria-live="polite"></p>
+                        </div>
+                        <div class="tuzak" aria-hidden="true">
+                            <label for="if-web">Web sitesi</label>
+                            <input id="if-web" name="website" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="alan genis">
+                            <label class="onay" for="if-onay">
+                                <input id="if-onay" name="consent" type="checkbox" required aria-describedby="hata-consent">
+                                <span><a href="/kvkk-iletisim.html">Aydınlatma Metni</a>'ni okudum. Mesajımın yanıtlanabilmesi için verilerimin işlenmesine ve bu amaçla yurt dışındaki hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.</span>
+                            </label>
+                            <p class="alan-hata" id="hata-consent" aria-live="polite"></p>
+                        </div>
+                        <div class="gonder-satir">
+                            <button class="dugme ana" type="submit">Gönder</button>
+                            <p id="iletisim-durum" class="iletisim-durum" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="alt">
+        <div class="kap alt-izgara">
+            <div class="alt-marka">
+                <img class="alt-logo acik" src="assets/logo-yatay.webp" alt="GeoRehber, Mehmet Ali Yanmaz" width="561" height="120" loading="lazy">
+                <img class="alt-logo koyu" src="assets/logo-yatay-koyu.webp" alt="" width="561" height="120" loading="lazy" aria-hidden="true">
+                <p>Pratik CBS rehberin.</p>
+            </div>
+
+            <nav aria-label="İletişim ve sosyal medya">
+                <h2 class="ekran-okuyucu">İletişim</h2>
+                <ul class="sosyal-liste">
+                <li><a class="sosyal eposta" href="mailto:georehber01@gmail.com" aria-label="E-posta gönder" data-ipucu="E-posta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm18 3-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></a></li>
+                <li><a class="sosyal linkedin" href="https://tr.linkedin.com/in/mehmetaliyanmaz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-ipucu="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 9h3.55v11.45H3.56V9Z" /></svg></a></li>
+                <li><a class="sosyal instagram" href="https://www.instagram.com/georehber" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-ipucu="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.02 4.85.07 3.25.15 4.77 1.69 4.92 4.92.05 1.27.07 1.65.07 4.85s-.02 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.05-1.65.07-4.85.07s-3.58-.02-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.05-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.18 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" /></svg></a></li>
+                <li><a class="sosyal youtube" href="https://www.youtube.com/@georehber/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-ipucu="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" /></svg></a></li>
+                <li><a class="sosyal whatsapp" href="https://wa.me/905316066176" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-ipucu="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Zm-5.42 7.4h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.44 6.6 2 12.06 2a9.89 9.89 0 0 1 9.89 9.9c0 5.45-4.44 9.88-9.9 9.88ZM20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41Z" /></svg></a></li>
+                <li data-telegram-ikon hidden><a class="sosyal telegram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram" data-ipucu="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.66 18.9 19.01c-.23 1.01-.83 1.26-1.68.79l-4.63-3.41-2.23 2.15c-.25.25-.45.45-.93.45l.33-4.71 8.58-7.75c.37-.33-.08-.52-.58-.19L7.17 12.03 2.6 10.6c-.99-.31-1.01-.99.21-1.47L20.68 2.25c.83-.31 1.55.19 1.26 2.41Z"/></svg></a></li>
+                </ul>
+            </nav>
+
+            <div class="alt-topluluk">
+                <p class="alt-baslik">Topluluğa katıl</p>
+                <span class="dugme ana kucuk telegram pasif" data-telegram aria-disabled="true"><svg class="tg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.66 18.9 19.01c-.23 1.01-.83 1.26-1.68.79l-4.63-3.41-2.23 2.15c-.25.25-.45.45-.93.45l.33-4.71 8.58-7.75c.37-.33-.08-.52-.58-.19L7.17 12.03 2.6 10.6c-.99-.31-1.01-.99.21-1.47L20.68 2.25c.83-.31 1.55.19 1.26 2.41Z"/></svg>Telegram<span class="yakinda-etiket">Yakında</span></span>
+            </div>
+        </div>
+
+        <div class="kap">
+            <p class="telif">&copy; <span id="yil">2026</span> GeoRehber<span class="ayrac">·</span>Harita verisi: OpenFreeMap, OpenMapTiles, OpenStreetMap katkıcıları</p>
+        </div>
+    </footer>
+
+    <button id="yukari" class="yukari" type="button" aria-label="Sayfanın başına dön" title="Başa dön" hidden>
+        <svg class="yukari-halka" viewBox="0 0 52 52" aria-hidden="true">
+            <defs>
+                <linearGradient id="yukari-renk" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#004AAD" />
+                    <stop offset="1" stop-color="#279087" />
+                </linearGradient>
+            </defs>
+            <circle class="yukari-iz" cx="26" cy="26" r="23" />
+            <circle class="yukari-dolgu" cx="26" cy="26" r="23" pathLength="100" />
+        </svg>
+        <span class="yukari-pin" aria-hidden="true"></span>
+        <svg class="yukari-ok" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
+    </button>
+
+    <script src="js/yukari.js?v=20261206-1" defer></script>
+    <script src="js/iletisim.js?v=20261207-26" defer></script>
+    <script type="module" src="js/atolye/main.js?v=20261207-26"></script>
+</body>
+
+</html>

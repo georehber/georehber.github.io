@@ -1,0 +1,134 @@
+/* GeoRehber başa dön düğmesi: ortada pin logosu, çevresinde sayfa ilerlemesini gösteren halka.
+   Davranışı js/yukari.js sağlar. */
+
+.yukari {
+    --yukari-zemin: #ffffff;
+    --yukari-iz: #e2e6ec;
+    --yukari-vurgu: #004AAD;
+    --yukari-golge: 0 10px 30px rgba(17, 30, 60, 0.12);
+}
+
+body.dark .yukari {
+    --yukari-zemin: #15181d;
+    --yukari-iz: rgba(255, 255, 255, 0.1);
+    --yukari-vurgu: #4895DF;
+    --yukari-golge: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+
+.yukari {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 30;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--yukari-zemin);
+    box-shadow: var(--yukari-golge);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.9;
+    transition: opacity 0.25s ease, translate 0.25s ease, scale 0.25s ease, box-shadow 0.25s ease;
+}
+
+.yukari[hidden] {
+    display: none;
+}
+
+.yukari.gorunur {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+}
+
+.yukari-halka {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+}
+
+.yukari-halka circle {
+    fill: none;
+    stroke-width: 3;
+}
+
+.yukari-iz {
+    stroke: var(--yukari-iz);
+}
+
+.yukari-dolgu {
+    stroke: url(#yukari-renk);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--ilerleme, 0) * 100);
+}
+
+.yukari-pin {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: url("../assets/harita/pin-ic.webp") center / cover no-repeat;
+    transition: translate 0.3s ease;
+}
+
+.yukari-ok {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    translate: -50% 0;
+    color: var(--yukari-vurgu);
+    opacity: 0;
+    transition: opacity 0.25s ease, translate 0.25s ease;
+}
+
+.yukari:hover,
+.yukari:focus-visible {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--yukari-vurgu) 18%, transparent), var(--yukari-golge);
+}
+
+.yukari:hover .yukari-pin,
+.yukari:focus-visible .yukari-pin {
+    translate: 0 3px;
+}
+
+.yukari:hover .yukari-ok,
+.yukari:focus-visible .yukari-ok {
+    opacity: 1;
+    translate: -50% -2px;
+}
+
+.yukari.kalkiyor .yukari-pin {
+    animation: yukari-kalk 0.5s ease-in;
+}
+
+@keyframes yukari-kalk {
+    40% { translate: 0 4px; }
+    100% { translate: 0 -40px; opacity: 0; }
+}
+
+@media (min-width: 768px) {
+    .yukari {
+        right: 24px;
+        bottom: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .yukari,
+    .yukari-pin,
+    .yukari-ok {
+        transition: none;
+    }
+
+    .yukari.kalkiyor .yukari-pin {
+        animation: none;
+    }
+}
