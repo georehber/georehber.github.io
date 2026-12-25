@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://georehber.com/sitemap.xml
+Sitemap: https://georehber.com/hatay-kent-rehberi/sitemap.xml

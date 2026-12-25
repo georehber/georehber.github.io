@@ -1,0 +1,239 @@
+/* Tüm sayfalarda ortak alt bilgi ve ölçüm izni kutusu. */
+
+footer.alt {
+    padding: 0;
+    border: 0;
+    background: #0A1E4D;
+    color: #fff;
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.dark footer.alt {
+    border-top: 1px solid rgba(160, 190, 240, 0.2);
+    background: #040A19;
+}
+
+.alt-ust {
+    display: grid;
+    gap: 40px 32px;
+    padding: 48px 16px 40px;
+}
+
+.alt-kimlik img {
+    display: block;
+    width: auto;
+    height: 52px;
+}
+
+.alt-kimlik p {
+    max-width: 22em;
+    margin: 18px 0 22px;
+    color: #C5DDFF;
+}
+
+footer.alt .sosyal-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+footer.alt .sosyal {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(197, 221, 255, 0.45);
+    border-radius: 6px;
+    background: none;
+    box-shadow: none;
+    color: #fff;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+footer.alt .sosyal::after {
+    display: none;
+}
+
+footer.alt .sosyal:hover,
+footer.alt .sosyal:focus-visible {
+    transform: none;
+    background: #fff;
+    color: #0A1E4D;
+}
+
+footer.alt .sosyal svg {
+    width: 20px;
+    height: 20px;
+}
+
+.alt-sutunlar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+}
+
+.alt-sutun h2 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+.alt-sutun ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.alt-sutun a,
+.alt-sutun button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 7px 0;
+    border: 0;
+    background: none;
+    color: #C5DDFF;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.alt-sutun a:hover,
+.alt-sutun button:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+footer.alt :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+footer.alt .telif {
+    margin: 0 16px;
+    padding: 18px 72px 22px 0;
+    border-top: 1px solid rgba(197, 221, 255, 0.28);
+    color: #C5DDFF;
+    font-size: 14px;
+    text-align: left;
+}
+
+@media (min-width: 700px) {
+    .alt-sutunlar {
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 1100px) {
+    .alt-ust {
+        grid-template-columns: minmax(280px, 4fr) 8fr;
+        padding-top: 64px;
+        padding-bottom: 56px;
+    }
+}
+
+/* Ölçüm izni */
+
+.cerez {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 60;
+    display: grid;
+    gap: 14px;
+    max-width: 400px;
+    padding: 18px;
+    border: 1px solid #9DB4D8;
+    border-radius: 6px;
+    background: #fff;
+    color: #0b1730;
+    font: 400 15px/1.45 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    box-shadow: 0 12px 32px rgba(10, 30, 77, 0.18);
+}
+
+.cerez p {
+    margin: 0;
+}
+
+.cerez a {
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+}
+
+.cerez div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.cerez button {
+    min-height: 44px;
+    border: 1.5px solid #004AAD;
+    border-radius: 6px;
+    background: #fff;
+    color: #004AAD;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cerez button:hover {
+    background: #004AAD;
+    color: #fff;
+}
+
+.cerez :focus-visible {
+    outline: 3px solid #4895DF;
+    outline-offset: 2px;
+}
+
+.dark .cerez {
+    border-color: rgba(160, 190, 240, 0.4);
+    background: #101d3c;
+    color: #e6eefc;
+}
+
+.dark .cerez button {
+    border-color: #7db6f2;
+    background: none;
+    color: #fff;
+}
+
+.dark .cerez button:hover {
+    background: #7db6f2;
+    color: #060d1e;
+}
+
+/* Geniş ekranda girişteki arama kutusunu kapatmaması için sağdadır. */
+@media (min-width: 700px) {
+    .cerez {
+        left: auto;
+        right: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cerez {
+        right: 16px;
+        max-width: none;
+    }
+}
+
+@media print {
+    .cerez {
+        display: none;
+    }
+}

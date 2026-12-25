@@ -1,0 +1,298 @@
+.iletisim-duzen {
+    display: grid;
+    gap: 20px;
+    align-items: start;
+}
+
+.iletisim-yan {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(150deg, var(--lacivert) 0%, var(--mavi) 55%, var(--gr-2) 100%);
+    border-radius: var(--cerceve);
+    box-shadow: var(--golge);
+    padding: clamp(20px, 4vw, 32px);
+}
+
+.iletisim-yan::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    bottom: -70px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 36px solid rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.iletisim-ust {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--acik-mavi);
+}
+
+.iletisim-yan h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-baslik);
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+    line-height: 1.25;
+    color: #fff;
+}
+
+.iletisim-yan > p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.6;
+}
+
+.iletisim-konular {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.iletisim-konular li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.iletisim-konular strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.iletisim-konular li > span:last-child {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.iletisim-ikon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.iletisim-dogrudan {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.iletisim-dogrudan span {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.iletisim-dogrudan a {
+    color: #fff;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.iletisim-sosyal {
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.iletisim-sosyal .sosyal {
+    width: 38px;
+    height: 38px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.iletisim-sosyal .sosyal svg {
+    width: 18px;
+    height: 18px;
+}
+
+.iletisim-kart {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: var(--cerceve);
+    box-shadow: var(--golge);
+    padding: clamp(18px, 4vw, 32px);
+}
+
+.iletisim-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 18px;
+}
+
+.iletisim-form .alan {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.iletisim-form .alan.genis {
+    grid-column: 1 / -1;
+}
+
+.iletisim-form label,
+.iletisim-form .etiket {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--metin);
+}
+
+.iletisim-form .zorunlu {
+    color: var(--soluk);
+    font-weight: 400;
+}
+
+.iletisim-form input[type="text"],
+.iletisim-form input[type="email"],
+.iletisim-form select,
+.iletisim-form textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--metin);
+    background: var(--yuzey-2);
+    border: 1px solid var(--cizgi);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.iletisim-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.iletisim-form input:focus-visible,
+.iletisim-form select:focus-visible,
+.iletisim-form textarea:focus-visible {
+    outline: 2px solid var(--vurgu);
+    outline-offset: 1px;
+}
+
+.iletisim-form [aria-invalid="true"] {
+    border-color: #c0392b;
+}
+
+.iletisim-form .alan-hata {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #c0392b;
+}
+
+.iletisim-form .alan-hata:empty {
+    display: none;
+}
+
+.iletisim-form .sayac {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--soluk);
+    text-align: right;
+}
+
+.iletisim-form .onay {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 400;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.iletisim-form .onay input {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.iletisim-form .tuzak {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.iletisim-form .gonder-satir {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+}
+
+.iletisim-form button[type="submit"] {
+    min-width: 140px;
+    justify-content: center;
+}
+
+.iletisim-form button[disabled] {
+    opacity: 0.65;
+    cursor: progress;
+}
+
+.iletisim-durum {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.iletisim-durum.basari {
+    color: var(--gr-3);
+}
+
+.iletisim-durum.hata {
+    color: #c0392b;
+}
+
+.iletisim-form [hidden] {
+    display: none !important;
+}
+
+@media (min-width: 960px) {
+    .iletisim-duzen {
+        grid-template-columns: minmax(300px, 380px) 1fr;
+        gap: 24px;
+    }
+
+    .iletisim-duzen {
+        align-items: stretch;
+    }
+
+    .iletisim-form textarea {
+        min-height: 190px;
+    }
+}
+
+@media (max-width: 719px) {
+    .iletisim-konular,
+    .iletisim-sosyal {
+        display: none;
+    }
+
+    .iletisim-dogrudan {
+        margin-top: 16px;
+        padding-top: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .iletisim-form {
+        grid-template-columns: 1fr;
+    }
+}
